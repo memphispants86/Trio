@@ -189,7 +189,7 @@ jobs:
   build:
     name: Build
     needs: [check_certs, check_status]
-    runs-on: macos-26
+    runs-on: macos-26-intel
     permissions:
       contents: write
     if:
@@ -206,7 +206,10 @@ jobs:
         with:
           token: ${{ secrets.GH_PAT }}
           submodules: recursive
-          ref: ${{ env.TARGET_BRANCH }}
+          ref: main
+
+      - name: Verify the release commit before building
+        run: test "$(git rev-parse HEAD)" = c0160aeaf2a693ad0c0926de7887a56ef354d035
 
       # Customize Trio: Use patches or download and apply patches from GitHub
       - name: Customize Trio
