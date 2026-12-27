@@ -96,9 +96,7 @@ jobs:
 
       # This syncs any target branch to upstream branch of the same name
       - name: Sync upstream changes
-        if: | # do not run the upstream sync action on the upstream repository
-          steps.workflow-permission.outputs.has_permission == 'true' &&
-          vars.SCHEDULED_SYNC != 'false' && github.repository_owner != 'nightscout'
+        if: ${{ false }} # build only the pinned upstream release
         id: sync
         uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.2
         with:
@@ -206,10 +204,10 @@ jobs:
         with:
           token: ${{ secrets.GH_PAT }}
           submodules: recursive
-          ref: main
+          ref: 0b29cd53415e7f0e668677749cad8daf81c68c2f
 
       - name: Verify the release commit before building
-        run: test "$(git rev-parse HEAD)" = c0160aeaf2a693ad0c0926de7887a56ef354d035
+        run: test "$(git rev-parse HEAD)" = 0b29cd53415e7f0e668677749cad8daf81c68c2f
 
       # Customize Trio: Use patches or download and apply patches from GitHub
       - name: Customize Trio
